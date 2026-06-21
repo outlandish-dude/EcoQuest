@@ -2,6 +2,7 @@ import { Outlet, Link } from 'react-router-dom';
 import { Leaf } from 'lucide-react';
 import { PageTransition } from '../ui/PageTransition';
 import { Button } from '../ui/Button';
+import { Footer } from './Footer';
 
 export const PublicLayout = () => {
   return (
@@ -15,9 +16,9 @@ export const PublicLayout = () => {
             </div>
             <span className="font-display font-bold text-xl tracking-tight text-white">ECOQUEST</span>
           </Link>
-          <nav className="flex items-center gap-4">
+          <nav className="flex items-center gap-2 sm:gap-4">
             <Link to="/auth">
-              <Button variant="ghost">Sign In</Button>
+              <Button variant="ghost" size="sm">Sign In</Button>
             </Link>
             <Link to="/auth">
               <Button variant="primary" size="sm">Get Started</Button>
@@ -34,11 +35,7 @@ export const PublicLayout = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-surface-border bg-surface py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
-          <p>© {new Date().getFullYear()} ECOQUEST. Your Carbon Twin.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
