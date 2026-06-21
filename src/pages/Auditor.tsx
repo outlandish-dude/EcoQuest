@@ -4,6 +4,7 @@ import { Button } from '../components/ui/Button';
 import { useCarbonStore } from '../store/carbonStore';
 import { MarkdownMessage } from '../components/ui/MarkdownMessage';
 import { ShieldAlert, Loader2, Sparkles } from 'lucide-react';
+import { API_URL } from '../lib/api';
 
 export const Auditor = () => {
   const { result, inputs, hasCompletedAssessment } = useCarbonStore();
@@ -14,7 +15,7 @@ export const Auditor = () => {
     if (!hasCompletedAssessment || !result) return;
     setIsLoading(true);
     try {
-      const response = await fetch('/api/audit', {
+      const response = await fetch(`${API_URL}/api/audit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

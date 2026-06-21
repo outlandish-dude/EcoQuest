@@ -7,6 +7,7 @@ import { Bot, Send, User as UserIcon, Loader2 } from 'lucide-react';
 import { useCarbonStore } from '../store/carbonStore';
 import { useUserStore } from '../store/userStore';
 import { useChallengeStore } from '../store/challengeStore';
+import { API_URL } from '../lib/api';
 
 interface Message {
   role: 'assistant' | 'user';
@@ -44,7 +45,7 @@ export const Coach = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
