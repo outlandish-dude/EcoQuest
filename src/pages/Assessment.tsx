@@ -43,7 +43,7 @@ export const Assessment = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
     
-    let processedValue: any = value;
+    let processedValue: string | number | boolean = value;
     if (type === 'number' || type === 'range') {
       processedValue = Number(value);
     } else if (type === 'checkbox') {

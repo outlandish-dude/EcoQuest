@@ -7,25 +7,30 @@ describe('Carbon Calculator', () => {
     const result = calculateCarbon(inputs);
     
     // Test the specific fields
-    expect(result).toHaveProperty('transport');
-    expect(result).toHaveProperty('energy');
-    expect(result).toHaveProperty('food');
-    expect(result).toHaveProperty('shopping');
-    expect(result).toHaveProperty('lifestyle');
-    expect(result).toHaveProperty('total');
+    expect(result.breakdown).toHaveProperty('transport');
+    expect(result.breakdown).toHaveProperty('energy');
+    expect(result.breakdown).toHaveProperty('food');
+    expect(result.breakdown).toHaveProperty('shopping');
+    expect(result.breakdown).toHaveProperty('lifestyle');
+    expect(result.breakdown).toHaveProperty('total');
     
-    expect(result.total).toBeGreaterThan(0);
+    expect(result.breakdown.total).toBeGreaterThan(0);
   });
 
   it('calculates zero transport emissions when transport habits are extremely low/zero', () => {
     const inputs = getDefaultInputs();
-    inputs.carKmPerWeek = 0;
-    inputs.carType = 'none';
-    inputs.publicTransportKmPerWeek = 0;
-    inputs.flightsPerYear = 0;
+    inputs.commuteDistanceKm = 0;
+    inputs.commuteDaysPerWeek = 0;
+    inputs.carFuelType = 'none';
+    inputs.motorcycleKmPerWeek = 0;
+    inputs.busKmPerWeek = 0;
+    inputs.metroKmPerWeek = 0;
+    inputs.rideSharingTripsPerWeek = 0;
+    inputs.domesticFlightsPerYear = 0;
+    inputs.internationalFlightsPerYear = 0;
     
     const result = calculateCarbon(inputs);
-    expect(result.transport).toBe(0);
+    expect(result.breakdown.transport).toBe(0);
   });
 
   it('evaluates island states correctly based on total emissions', () => {

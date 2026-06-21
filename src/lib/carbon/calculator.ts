@@ -8,6 +8,18 @@ import {
   DIGITAL_FACTORS,
 } from './factors';
 
+/**
+ * Performs a comprehensive carbon footprint calculation based on the user's
+ * advanced CarbonInputs. Computes greenhouse gas emissions for transportation,
+ * home energy usage, dietary choices, shopping habits, waste management,
+ * and digital footprints.
+ * 
+ * Returns the breakdown of emissions by category, the overall sustainability score,
+ * the environmental impact risk level, and the largest emission contributor.
+ * 
+ * @param inputs - The detailed carbon footprint inputs from the user's assessment.
+ * @returns The assessment result containing detailed breakdown and score.
+ */
 export function calculateCarbon(inputs: CarbonInputs): AssessmentResult {
   // ---- 1. Transport ----
   let transportEmissions = 0;
@@ -159,6 +171,13 @@ export function calculateCarbon(inputs: CarbonInputs): AssessmentResult {
   };
 }
 
+/**
+ * Maps the user's total carbon emissions in tonnes of CO2e to a qualitative
+ * state representing the condition of their twin world island.
+ * 
+ * @param totalCo2Tonnes - Total calculated carbon footprint in tonnes.
+ * @returns The resulting state of the island.
+ */
 export function getIslandState(totalCo2Tonnes: number): IslandState {
   if (totalCo2Tonnes < 2) return 'paradise';
   if (totalCo2Tonnes < 4) return 'healthy';
@@ -167,6 +186,24 @@ export function getIslandState(totalCo2Tonnes: number): IslandState {
   return 'crisis';
 }
 
+/**
+ * Calculates a sustainability score percentage based on the user's total
+ * carbon footprint. Useful for displaying progress bars.
+ * 
+ * @param total - Total footprint in tonnes of CO2e.
+ * @returns An integer between 0 and 100 representing the score percentage.
+ */
+export function getScorePercent(total: number): number {
+  return Math.max(0, Math.min(100, Math.round((total / 12) * 100)));
+}
+
+/**
+ * Retrieves the complete configuration block (colors, smog, fog, birds, descriptions)
+ * for the twin world island based on the user's total carbon footprint.
+ * 
+ * @param totalCo2Tonnes - Total calculated carbon footprint in tonnes.
+ * @returns The fully populated configurations object for the 3D scene.
+ */
 export function getIslandConfig(totalCo2Tonnes: number): IslandConfig {
   const state = getIslandState(totalCo2Tonnes);
 
@@ -256,6 +293,12 @@ export function getIslandConfig(totalCo2Tonnes: number): IslandConfig {
   return configs[state];
 }
 
+/**
+ * Generates the default set of CarbonInputs representing a standard
+ * baseline user configuration. Used to initialize forms or fallback values.
+ * 
+ * @returns A fully populated CarbonInputs object with baseline averages.
+ */
 export function getDefaultInputs(): CarbonInputs {
   return {
     primaryTransportMode: 'car',
@@ -308,6 +351,17 @@ export function getDefaultInputs(): CarbonInputs {
   };
 }
 
+/**
+ * Calculates independent health scores for 5 environmental dimensions based
+ * on the user's carbon footprint breakdown and completed challenges.
+ * 
+ * Each dimension is mapped to specific category emissions, with daily challenges
+ * providing a recovery bonus.
+ * 
+ * @param breakdown - The calculated carbon breakdown.
+ * @param completedChallengesCount - Number of challenges the user completed.
+ * @returns Object containing percentages for forestHealth, airQuality, waterQuality, biodiversity, and climateStability.
+ */
 export function calculateEnvironmentalHealth(
   breakdown: CarbonBreakdown,
   completedChallengesCount: number

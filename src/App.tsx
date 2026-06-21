@@ -51,7 +51,7 @@ export default function App() {
     };
   }, []);
 
-  const syncProfile = async (supabaseUser: any) => {
+  const syncProfile = async (supabaseUser: import('@supabase/supabase-js').User) => {
     const { profile, error } = await ensureProfileExists(supabaseUser);
     if (!error && profile) {
       const mappedUser: User = {

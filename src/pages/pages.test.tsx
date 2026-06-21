@@ -10,14 +10,24 @@ import { Landing } from './Landing';
 import { Leaderboard } from './Leaderboard';
 import { Profile } from './Profile';
 import { Simulator } from './Simulator';
-import { TwinWorld } from './TwinWorld';
+import Island from './Island';
 import { Analytics } from './Analytics';
 import { Challenges } from './Challenges';
 
 // Mock UI dependencies that cause jsdom issues
 vi.mock('@react-three/fiber', () => ({ 
-  Canvas: ({ children }: any) => <div>{children}</div>,
+  Canvas: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   useFrame: vi.fn(),
+  useThree: () => ({
+    scene: {
+      background: { set: vi.fn() },
+      add: vi.fn(),
+      remove: vi.fn(),
+    },
+    gl: { domElement: {} },
+    camera: {},
+    size: { width: 100, height: 100 },
+  }),
 }));
 
 vi.mock('@react-three/drei', () => ({ 
@@ -25,19 +35,19 @@ vi.mock('@react-three/drei', () => ({
   Environment: () => null,
   Sky: () => null,
   Cloud: () => null,
-  Float: ({ children }: any) => <div>{children}</div>,
+  Float: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   Text: () => null,
   useGLTF: () => ({ nodes: {}, materials: {} }),
   useAnimations: () => ({ actions: {} }),
 }));
 
 vi.mock('recharts', () => ({
-  ResponsiveContainer: ({ children }: any) => <div>{children}</div>,
-  LineChart: ({ children }: any) => <div>{children}</div>,
-  BarChart: ({ children }: any) => <div>{children}</div>,
-  PieChart: ({ children }: any) => <div>{children}</div>,
-  AreaChart: ({ children }: any) => <div>{children}</div>,
-  RadialBarChart: ({ children }: any) => <div>{children}</div>,
+  ResponsiveContainer: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  LineChart: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  BarChart: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  PieChart: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  AreaChart: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
+  RadialBarChart: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   Line: () => null,
   Bar: () => null,
   Pie: () => null,
@@ -77,7 +87,7 @@ describe('Basic Page Rendering (Coverage Boost)', () => {
   it('renders Leaderboard', () => { renderWithRouter(<Leaderboard />); });
   it('renders Profile', () => { renderWithRouter(<Profile />); });
   it('renders Simulator', () => { renderWithRouter(<Simulator />); });
-  it('renders TwinWorld', () => { renderWithRouter(<TwinWorld />); });
+  it('renders Island', () => { renderWithRouter(<Island />); });
   // it('renders Analytics', () => { renderWithRouter(<Analytics />); });
   it('renders Challenges', () => { renderWithRouter(<Challenges />); });
 });

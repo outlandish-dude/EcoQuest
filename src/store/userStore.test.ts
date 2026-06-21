@@ -50,9 +50,12 @@ describe('User Store', () => {
 
   it('can increment streak', () => {
     const { setUser, incrementStreak } = useUserStore.getState();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    
     setUser({
       id: 'test-1', email: 't@e.com', username: 'T', xp: 100, streakDays: 5,
-      lastActive: '', isPublic: true, createdAt: ''
+      lastActive: yesterday.toISOString(), isPublic: true, createdAt: ''
     });
     
     incrementStreak();

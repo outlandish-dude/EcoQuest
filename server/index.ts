@@ -76,9 +76,10 @@ app.post('/api/chat', async (req, res) => {
     const responseText = await AiService.generateCoachResponse(message, context || {});
 
     res.json({ reply: responseText });
-  } catch (error: any) {
-    console.error('[/api/chat]', error);
-    res.status(500).json({ error: error.message || 'Internal Server Error' });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    console.error('[/api/chat]', err);
+    res.status(500).json({ error: err.message || 'Internal Server Error' });
   }
 });
 
@@ -93,9 +94,10 @@ app.post('/api/audit', async (req, res) => {
     const responseText = await AiService.generateCarbonAudit(context);
 
     res.json({ reply: responseText });
-  } catch (error: any) {
-    console.error('[/api/audit]', error);
-    res.status(500).json({ error: error.message || 'Internal Server Error' });
+  } catch (error: unknown) {
+    const err = error instanceof Error ? error : new Error(String(error));
+    console.error('[/api/audit]', err);
+    res.status(500).json({ error: err.message || 'Internal Server Error' });
   }
 });
 

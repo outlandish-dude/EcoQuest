@@ -127,7 +127,7 @@ export default function Analytics() {
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2e1f" />
               <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip {...TOOLTIP_STYLE} formatter={(v: any) => [`${(v as number).toFixed(2)}t`, 'CO₂e']} />
+              <Tooltip {...TOOLTIP_STYLE} formatter={(v: number | string | readonly (string | number)[] | undefined) => [`${Number(v || 0).toFixed(2)}t`, 'CO₂e']} />
               <Area type="monotone" dataKey="value" stroke="#22c55e" strokeWidth={2} fill="url(#ecoGradient)" dot={false} activeDot={{ r: 4, fill: '#22c55e' }} />
             </AreaChart>
           </ResponsiveContainer>
@@ -142,7 +142,7 @@ export default function Analytics() {
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2e1f" vertical={false} />
               <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip {...TOOLTIP_STYLE} formatter={(v: any) => [`${(v as number).toFixed(2)}t`, 'CO₂e']} />
+              <Tooltip {...TOOLTIP_STYLE} formatter={(v: number | string | readonly (string | number)[] | undefined) => [`${Number(v || 0).toFixed(2)}t`, 'CO₂e']} />
               <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                 {categoryData.map((entry, i) => (
                   <Cell key={i} fill={entry.fill} />
@@ -161,7 +161,7 @@ export default function Analytics() {
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2e1f" horizontal={false} />
               <XAxis type="number" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip {...TOOLTIP_STYLE} formatter={(v: any) => [`${(v as number).toFixed(1)}t`, 'CO₂e/yr']} />
+              <Tooltip {...TOOLTIP_STYLE} formatter={(v: number | string | readonly (string | number)[] | undefined) => [`${Number(v || 0).toFixed(1)}t`, 'CO₂e/yr']} />
               <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                 {comparisons.map((entry, i) => (
                   <Cell key={i} fill={entry.color} />

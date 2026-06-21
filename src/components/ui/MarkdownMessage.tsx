@@ -75,7 +75,7 @@ export function MarkdownMessage({ content, className }: MarkdownMessageProps) {
         ),
 
         // ── Code ──────────────────────────────────────────────────────────
-        code: ({ inline, className: codeClass, children, ...props }: any) => {
+        code: ({ inline, className: codeClass, children, ...props }: React.ComponentPropsWithoutRef<'code'> & { inline?: boolean }) => {
           if (inline) {
             return (
               <code

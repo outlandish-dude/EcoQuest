@@ -157,7 +157,7 @@ export const Dashboard = () => {
                 <Tooltip 
                   contentStyle={{ background: '#111b11', border: '1px solid #1f2e1f', borderRadius: '12px', color: '#e2e8f0' }}
                   itemStyle={{ color: '#e2e8f0' }}
-                  formatter={(value: any) => [`${(value as number).toFixed(2)} t`, 'CO₂e']}
+                  formatter={(value: number | string | readonly (string | number)[] | undefined) => [`${Number(value || 0).toFixed(2)} t`, 'CO₂e']}
                 />
               </PieChart>
             </ResponsiveContainer>

@@ -36,8 +36,8 @@ export const Auth = () => {
           setErrorMsg('Verification email sent! Please check your inbox.');
         }
       }
-    } catch (e: any) {
-      setErrorMsg(e.message || 'An error occurred during authentication.');
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : 'An error occurred during authentication.');
     } finally {
       setIsLoading(false);
     }
@@ -50,8 +50,8 @@ export const Auth = () => {
       if (error) {
         setErrorMsg(error.message);
       }
-    } catch (e: any) {
-      setErrorMsg(e.message || 'Failed to start Google OAuth.');
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : 'Failed to start Google OAuth.');
     }
   };
 

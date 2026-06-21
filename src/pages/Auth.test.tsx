@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Auth } from './Auth';
@@ -13,6 +13,13 @@ vi.mock('react-router-dom', async () => {
     useNavigate: () => mockNavigate,
   };
 });
+
+// Mock Supabase service
+vi.mock('../lib/supabase', () => ({
+  signInWithEmail: vi.fn(() => Promise.resolve({ data: {}, error: null })),
+  signUpWithEmail: vi.fn(() => Promise.resolve({ data: {}, error: null })),
+  signInWithGoogle: vi.fn(() => Promise.resolve({ data: {}, error: null })),
+}));
 
 describe('Auth Page Integration', () => {
   const renderAuth = () => render(
@@ -44,7 +51,7 @@ describe('Auth Page Integration', () => {
     expect(screen.queryByLabelText('Username')).not.toBeInTheDocument();
   });
 
-  it('navigates to dashboard on form submit', () => {
+  it('navigates to dashboard on form submit', async () => {
     renderAuth();
     
     fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'test@example.com' } });
@@ -52,6 +59,8 @@ describe('Auth Page Integration', () => {
     
     fireEvent.click(screen.getByRole('button', { name: 'Sign In' }));
     
-    expect(mockNavigate).toHaveBeenCalledWith('/dashboard');
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith('/dashboard');
+    });
   });
 });

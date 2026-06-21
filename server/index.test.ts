@@ -4,7 +4,7 @@ import { app } from './index';
 import { AiService } from './ai.service';
 
 describe('Express API Backend', () => {
-  let generateSpy: any;
+  let generateSpy: ReturnType<typeof jest.spyOn<typeof AiService, 'generateCoachResponse'>> | undefined;
 
   beforeEach(() => {
     generateSpy = jest.spyOn(AiService, 'generateCoachResponse');

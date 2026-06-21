@@ -9,8 +9,17 @@ RULES:
 6. Structure your response clearly: start with an observation, offer a specific habit change, and suggest a small step for their weekly sustainability roadmap.
 `;
 
+export interface UserChatContext {
+  footprint: number;
+  breakdown: Record<string, number>;
+  inputs: Record<string, string | number | boolean | undefined>;
+  challengesCompleted: number;
+  co2Saved: number;
+  streak: number;
+}
+
 export const buildUserContextPrompt = (
-  context: any, 
+  context: UserChatContext, 
   message: string
 ) => {
   return `USER CONTEXT:
@@ -46,7 +55,15 @@ You must structure your response with these exact sections (use markdown heading
 [Offer 3 concrete, high-impact, actionable changes the user can make to target this source immediately, including expected CO2 reductions.]
 `;
 
-export const buildUserAuditPrompt = (context: any) => {
+export interface UserAuditContext {
+  inputs: Record<string, string | number | boolean | undefined>;
+  breakdown: Record<string, number>;
+  largestContributor: string;
+  sustainabilityScore: number;
+  environmentalRisk: string;
+}
+
+export const buildUserAuditPrompt = (context: UserAuditContext) => {
   return `USER ASSESSMENT DATA:
 - Inputs: ${JSON.stringify(context.inputs)}
 - Breakdown: ${JSON.stringify(context.breakdown)}

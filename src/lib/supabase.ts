@@ -1,20 +1,37 @@
 /// <reference types="vite/client" />
 import { createClient } from '@supabase/supabase-js';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-key';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+/**
+ * Retrieves the currently authenticated Supabase user, if any.
+ * 
+ * @returns The user object or null.
+ */
 export async function getCurrentUser() {
   const { data: { user } } = await supabase.auth.getUser();
   return user;
 }
 
+/**
+ * Authenticates a user using email and password.
+ * 
+ * @param email - User's email.
+ * @param password - User's password.
+ * @returns The authentication result containing session/user or error.
+ */
 export async function signInWithEmail(email: string, password: string) {
   return supabase.auth.signInWithPassword({ email, password });
 }
 
+/**
+ * Initiates the Google OAuth login flow.
+ * Redirects the user back to the /dashboard after completion.
+ */
 export async function signInWithGoogle() {
   return supabase.auth.signInWithOAuth({
     provider: 'google',
@@ -24,7 +41,14 @@ export async function signInWithGoogle() {
   });
 }
 
-export async function ensureProfileExists(user: any) {
+/**
+ * Checks if a profile exists for the given Supabase user.
+ * If not, it creates a new profile in the 'profiles' database table.
+ * 
+ * @param user - The authenticated Supabase user.
+ * @returns Object containing the profile data and error status.
+ */
+export async function ensureProfileExists(user: SupabaseUser) {
   const { data: profile, error } = await supabase
     .from('profiles')
     .select('*')
@@ -56,6 +80,14 @@ export async function ensureProfileExists(user: any) {
   return { profile, error };
 }
 
+/**
+ * Registers a new user with email and password, and initializes their profile record.
+ * 
+ * @param email - User's email.
+ * @param password - User's password.
+ * @param username - Chosen public username.
+ * @returns Supabase authentication and database insert results.
+ */
 export async function signUpWithEmail(email: string, password: string, username: string) {
   const { data, error } = await supabase.auth.signUp({ email, password });
   if (error) return { data, error };
