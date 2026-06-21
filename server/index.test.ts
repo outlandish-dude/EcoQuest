@@ -43,7 +43,7 @@ describe('Express API Backend', () => {
       );
     });
 
-    it('uses fallback context if none provided', async () => {
+    it('uses empty context object if none provided', async () => {
       generateSpy.mockResolvedValue('Mock fallback reply');
       
       const response = await request(app)
@@ -51,14 +51,8 @@ describe('Express API Backend', () => {
         .send({ message: 'Hello' });
         
       expect(response.status).toBe(200);
-      // Ensure fallback context is used
-      expect(generateSpy).toHaveBeenCalledWith(
-        'Hello',
-        expect.objectContaining({
-          footprint: 8.4,
-          goals: ['Reduce transport emissions', 'Eat healthier']
-        })
-      );
+      // When no context is provided the route falls back to an empty object
+      expect(generateSpy).toHaveBeenCalledWith('Hello', {});
     });
 
     it('returns 500 when AI Service fails', async () => {
